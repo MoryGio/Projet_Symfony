@@ -1,0 +1,132 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8f8f8;
+    color: #333;
+}
+
+header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+}
+
+.logo {
+    height: 35px;
+}
+
+nav ul {
+    list-style: none;
+}
+
+.bar a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.bar a:hover {
+    color: #875f45;
+}
+
+/* BOUTON CRÉER ARTICLE */
+.texte-header {
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+.btn-create-article {
+    display: inline-block;
+    background-color: #875f45;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-create-article:hover {
+    background-color: #6e4b36;
+    transform: translateY(-1px);
+}
+
+/* FOOTER LIENS */
+.lien {
+    background-color: #fafafa;
+    padding: 30px 40px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.lien h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.lien a {
+    display: inline-block;
+    margin-right: 15px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: #666;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.lien a:hover {
+    color: #875f45;
+}
+</style>
+
+<header>
+    <nav>
+        <img src="projet_symfony/templates/stylecss/Image/LogoAtelierB.jpg"
+             alt="Logo de l'Atelier B"
+             class="logo">
+
+        <ul>
+            <div class="bar">
+                <a href="/register">Inscription</a>
+                <a href="/login">Connexion</a>
+            </div>
+        </ul>
+    </nav>
+
+   <div class="texte-header">
+        <a class="btn-create-article" href="{{ path('app_article_new') }}">Écrire un article</a>
+    </div>
+
+    <section class="lien">
+        <h2>Mentions légales</h2>
+        <a href="/cgv">CGV</a>
+        <a href="/contact">Contact</a>
+        <a href="/qui-sommes-nous">Qui sommes-nous</a>
+        <a href="/politique-confidentialite">Politique de confidentialité</a>
+    </section>
+</header>
+
+{% endblock %}

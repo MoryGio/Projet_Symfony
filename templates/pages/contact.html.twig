@@ -1,0 +1,90 @@
+{% extends 'base.html.twig' %}
+{% block title %}Contact{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        background: #ffffff;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #111;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 32px;
+        font-weight: 600;
+    }
+
+    form {
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 0;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 24px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 14px;
+        background: #fff;
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        background: #000;
+        color: #fff;
+        border: none;
+        font-size: 15px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    button:hover {
+        background: #222;
+    }
+
+    .form-error-message {
+        color: #b00020;
+        font-size: 13px;
+        margin-top: -16px;
+        margin-bottom: 16px;
+    }
+
+    .flash-success {
+        text-align: center;
+        color: #1a7f37;
+        margin-bottom: 30px;
+        font-size: 14px;
+    }
+</style>
+
+<h1>Contact</h1>
+
+{% for message in app.flashes('success') %}
+    <p class="flash-success">{{ message }}</p>
+{% endfor %}
+
+{{ form_start(contactForm) }}
+    {{ form_row(contactForm.nom) }}
+    {{ form_row(contactForm.email) }}
+    {{ form_row(contactForm.message) }}
+    {{ form_row(contactForm.envoyer) }}
+{{ form_end(contactForm) }}
+
+{% endblock %}

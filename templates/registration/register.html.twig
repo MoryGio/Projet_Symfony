@@ -1,0 +1,119 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+
+<style>
+html, body {
+    background-color: #ffffff;
+}
+
+.register-container {
+    max-width: 420px;
+    margin: 80px auto;
+    font-family: Arial, sans-serif;
+    color: #000;
+}
+
+.register-container h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 26px;
+}
+
+.register-container .alert {
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #f8d7da;
+    color: #721c24;
+    font-size: 14px;
+}
+
+.register-container label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.register-container input[type="email"],
+.register-container input[type="password"],
+.register-container input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.register-container .checkbox-row {
+    margin: 10px 0 20px;
+    font-size: 14px;
+}
+
+.register-container .form-errors {
+    margin-bottom: 18px;
+    font-size: 14px;
+    color: #b00020;
+}
+
+.btn-register {
+    width: 100%;
+    padding: 12px;
+    background-color: #000;
+    color: #fff;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.btn-register:hover {
+    background-color: #333;
+}
+
+.register-footer {
+    margin-top: 18px;
+    font-size: 14px;
+    text-align: center;
+}
+.register-footer a {
+    color: #000;
+    text-decoration: underline;
+}
+</style>
+
+<div class="register-container">
+
+    {% for flash_error in app.flashes('verify_email_error') %}
+        <div class="alert" role="alert">{{ flash_error }}</div>
+    {% endfor %}
+
+    <h1>Créer un compte</h1>
+
+    <div class="form-errors">
+        {{ form_errors(registrationForm) }}
+    </div>
+
+    {{ form_start(registrationForm) }}
+
+        {{ form_row(registrationForm.email) }}
+
+        {{ form_row(registrationForm.plainPassword, {
+            label: 'Mot de passe'
+        }) }}
+
+        <div class="checkbox-row">
+            {{ form_row(registrationForm.agreeTerms) }}
+        </div>
+
+        <button type="submit" class="btn-register">S'inscrire</button>
+
+    {{ form_end(registrationForm) }}
+
+    <div class="register-footer">
+        Déjà un compte ? <a href="/login">Connexion</a>
+    </div>
+
+</div>
+
+{% endblock %}
